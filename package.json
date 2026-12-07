@@ -1,0 +1,10 @@
+{
+  "name": "yara-xavier-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "check": "node scripts/check.mjs"
+  }
+}
