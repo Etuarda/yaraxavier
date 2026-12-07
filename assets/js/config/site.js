@@ -6,6 +6,8 @@
 export const SITE_CONFIG = {
   whatsappNumber: '5575982106248',
   grupoVipUrl: '',
+  // Crie um projeto gratuito em clarity.microsoft.com e cole o ID abaixo.
+  clarityProjectId: 'zpb8mywyna',
 };
 
 /**

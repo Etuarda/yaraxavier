@@ -679,6 +679,23 @@ strong { font-weight: 700; }
 .sticky-cta .btn-line-light { padding-inline: 1.1rem; }
 @media (min-width: 1024px) { .sticky-cta { display: none; } }
 
+/* Consentimento para análise de uso */
+.analytics-consent {
+  position: fixed; z-index: 100; left: var(--gutter); right: var(--gutter); bottom: calc(1rem + var(--safe-bottom));
+  max-width: 42rem; margin-inline: auto; padding: 1.25rem;
+  border: 1px solid rgba(245, 227, 161, 0.28); border-radius: 1.25rem;
+  background: var(--night); color: var(--on-dark);
+  box-shadow: 0 20px 60px rgba(23, 9, 34, 0.35);
+}
+.analytics-consent p { font-size: 0.875rem; line-height: 1.5; }
+.analytics-consent strong { color: #fff; }
+.analytics-consent-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.analytics-consent-actions .btn { min-height: 2.75rem; padding: 0.65rem 1.1rem; }
+@media (min-width: 640px) {
+  .analytics-consent { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .analytics-consent-actions { flex: none; margin-top: 0; }
+}
+
 /* Movimento reduzido */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

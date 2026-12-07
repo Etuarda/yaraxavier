@@ -42,3 +42,19 @@ assets/js/components/
 ## Verificação
 
 `npm run check` valida a sintaxe dos módulos JavaScript.
+
+## Relatórios, cliques e mapa de calor
+
+O site está preparado para o Microsoft Clarity, que oferece mapa de calor, gravações de sessão e relatórios gratuitamente. Crie um projeto em `https://clarity.microsoft.com`, copie o **Project ID** e cole em `clarityProjectId`, no arquivo `assets/js/config/site.js`.
+
+Depois da ativação, o painel registra mapas de clique e rolagem e eventos como `whatsapp_click_atendimento`, `whatsapp_click_formacao` e `instagram_click`. O site mede a abertura do WhatsApp, mas não consegue confirmar se a pessoa enviou a mensagem dentro do aplicativo.
+
+## Publicar no GitHub Pages
+
+O repositório já inclui o workflow `.github/workflows/deploy-pages.yml`. Todo push na branch `main` publica automaticamente a versão mais recente do site.
+
+No GitHub, abra **Settings → Pages** e, em **Build and deployment → Source**, selecione **GitHub Actions**. Depois do primeiro deploy, o site ficará disponível em:
+
+`https://etuarda.github.io/yaraxavier/`
+
+O andamento da publicação aparece na aba **Actions** do repositório.
