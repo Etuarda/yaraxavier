@@ -82,11 +82,12 @@ function setupCarousel(carousel) {
   const interval = setting === 'off' ? 0 : parseInt(setting, 10) || DEFAULT_INTERVAL;
   const enabled = interval > 0 && total > 1 && !reducedMotion;
   let hovering = false;
+  let focusWithin = false;
   let holdUntil = 0;
   let inView = false;
   let timer = 0;
 
-  const canRun = () => !hovering && !document.hidden && track.offsetParent !== null && Date.now() >= holdUntil;
+  const canRun = () => !hovering && !focusWithin && !document.hidden && track.offsetParent !== null && Date.now() >= holdUntil;
 
   function arm() {
     clearTimeout(timer);
@@ -107,7 +108,12 @@ function setupCarousel(carousel) {
   });
   carousel.addEventListener('mouseenter', () => { hovering = true; });
   carousel.addEventListener('mouseleave', () => { hovering = false; hold(); });
-  carousel.addEventListener('focusin', hold);
+  carousel.addEventListener('focusin', () => { focusWithin = true; hold(); });
+  carousel.addEventListener('focusout', (event) => {
+    if (carousel.contains(event.relatedTarget)) return;
+    focusWithin = false;
+    hold();
+  });
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
